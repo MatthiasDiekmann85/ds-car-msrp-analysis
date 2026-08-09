@@ -1,0 +1,135 @@
+{
+  "project": "Explorative Analyse eines Fahrzeugdatensatzes",
+  "notebooks": {
+    "analysis": {
+      "file": "notebooks/python_data_analysis.ipynb",
+      "source_sha256": "c798d54e78a659b833d131c93f18a5c90a8de9ac68f54a34f3fc1a8673455051",
+      "public_sha256": "448eb19f6a9a21bc24b18399e2da8c8388ff4fc0f7ff1ac935a4b2e92b9c2319",
+      "code_source_sha256": "350e7a201046f09d10ed646345c00e83adf3afe7765c5cde0472450899a4d37a",
+      "outputs_sha256": "50430e5831f39990bca89c2d12f4c50f6382df1a7563a4e8abc6fde74e00d7f0"
+    },
+    "assignment": {
+      "file": "notebooks/python_data_analysis_assignment.ipynb",
+      "source_sha256": "df417cf8e7465ead73c1cbf037e0fe9c372e2b7ad9f42a2ed7882087d69fc611",
+      "public_sha256": "3f31da88b5e99ea8f38d8667eafbe9cef4b0069b0577b8064633a23ed0d06841",
+      "code_source_sha256": "002858d502fce4f9e65dabddb6d89738c4c36459a7bc8688521c9432508a4e05",
+      "outputs_sha256": "9c182574b63e32414c684243b4a308bd0f1750425d75fa5be15d9dfd269558e2"
+    }
+  },
+  "presentation": {
+    "file": "presentation/analyse_des_fahrzeugdatensatzes.pdf",
+    "source_sha256": "f9ba77808e79b73c186bbc328913a5ed078bebb8e970eed797e125d7537e2ddf",
+    "public_sha256": "9b2caa6c35fd3b15b49c33747e8eb3f175d69ae13e2237aaa97a2d50a2be938e",
+    "pages": 9,
+    "hidden_author": "Projektteam",
+    "visible_team_attribution_preserved": true,
+    "render_sha256_rgb_72dpi": [
+      "9825e96f8ab118a3e066fd1f0ed19f4c463e9956a097e59fc5a61cf1bbf8cfe0",
+      "339a2663ccca71e741582efae694c0118b35896a61f15f63a0c5e0948cb3c84e",
+      "e16a0f4b2d88abbe4775fe385a4d9472f74ae826b2bb159d518b60090e22c609",
+      "95299cf058ab949058163c2f06af0d51347a7ec57ea523b4f80018acbae6cf93",
+      "f567a9881d05eae064684e563441e5b117f72f3343170bc600dbaaef5ee721be",
+      "c9d9dca14b35e91144872fc0ab86d5638c791c90bf414cda0672db2d469948bf",
+      "c8207705ef50a6c103fc88432ddfbfe5305aa426ce48cd47dec0997dd9619179",
+      "cc6760fe9632395342b6b7a795ef2c458f86645c1f0b7d59fc9f7d66fbc07d2c",
+      "157edeb6349044637e6596308f88c56ae6be86e6a69be285970c9a324325090d"
+    ],
+    "text_sha256_utf8": [
+      "3471d86f38942dc00db70fa33656a7506c507294103c610c2999915b97c0c1a4",
+      "62776f5d5ae578f6c70a4673aa676075024ee7ae919da1e9af061a186e2142b5",
+      "5f86afda434692bab32e085f7940242eae88727a8418df24fbbfe9c77cf12d9c",
+      "171e1733e105bb8b7ca57e5c1ae37467e6fabd09c04494f3b6c4ae558d68ca0e",
+      "14c6752d726435ebb20b260d8f4c040324b667898e5f9b922194adac977c5068",
+      "b9b621fc7a3c4cdd1f4359613cd14345bcbe337ea6f7bec00b4a98ea7e81c2b1",
+      "d10e9bdf0aef65022916d1a31a0adda5bba7869a21eb93222740f683b24a0a10",
+      "8b44a4fc76093694ee0b2e7a6a0791727cfd108287a78d9841a839c04e02fdaf",
+      "ad7d9175be7319bed6b95f432553874699c6e558b7a440657e776c84fd9e7029"
+    ]
+  },
+  "publication_audit": {
+    "notebooks_sanitized": true,
+    "private_drive_links_generalized": 2,
+    "execution_users_generalized": 47,
+    "colab_file_ids_generalized": 1,
+    "notebook_code_sources_unchanged": true,
+    "notebook_output_payloads_unchanged": true,
+    "presentation_metadata_generalized": true,
+    "presentation_page_renders_unchanged": true,
+    "analysis_error_output_count": 1,
+    "analysis_stderr_output_count": 2,
+    "analysis_colab_temp_path_count": 3,
+    "analysis_row_level_output_cells": [
+      7,
+      38,
+      39
+    ]
+  },
+  "data_provenance": {
+    "kaggle_dataset": "CooperUnion/cardataset",
+    "source_file": "data.csv",
+    "source_file_bytes": 1475504,
+    "source_file_sha256": "26e39d3e902246d01a93ae390f51129a288079aefad2cb3292751a262ffd62d8",
+    "kaggle_license": "Unknown",
+    "raw_data_included": false
+  },
+  "dataset": {
+    "source_rows": 11914,
+    "analyzed_rows": 11090,
+    "columns_after_feature_engineering": 18,
+    "year_min": 1995,
+    "year_max": 2017,
+    "manufacturers": 48,
+    "msrp_min": 2000.0,
+    "msrp_max": 2065902.0
+  },
+  "descriptive_statistics": {
+    "engine_hp": {
+      "std": 108.445256,
+      "mean": 256.527322,
+      "median": 240.0
+    },
+    "msrp": {
+      "std": 61347.210532,
+      "mean": 43451.6844,
+      "median": 31302.5
+    },
+    "popularity": {
+      "std": 1453.983754,
+      "mean": 1569.377998,
+      "median": 1385.0
+    },
+    "highway_mpg": {
+      "std": 9.021406,
+      "mean": 26.866276,
+      "median": 26.0
+    },
+    "city_mpg": {
+      "std": 9.222982,
+      "mean": 19.901353,
+      "median": 18.0
+    }
+  },
+  "key_correlations": {
+    "pearson": {
+      "engine_hp_vs_msrp": 0.65,
+      "city_vs_highway_mpg": 0.89
+    },
+    "spearman": {
+      "engine_hp_vs_msrp": 0.83,
+      "city_vs_highway_mpg": 0.95
+    },
+    "kendall": {
+      "engine_hp_vs_msrp": 0.65,
+      "city_vs_highway_mpg": 0.85
+    }
+  },
+  "result_images": {
+    "city_mpg_distribution.png": "5b4b4ddfb756a2ed9a1e77785fdb32266f170660faa579e4438d3f42f481e8ba",
+    "average_msrp_by_vehicle_size.png": "76794bdbd03fb71a5d2c4e2d71fbb5db628618f12344596159b4a497d096affd",
+    "engine_hp_vs_msrp.png": "3806886f5b631ce0a462b9f03c4cd0b1cb639ad1b781f3afe04daa005f80b939",
+    "msrp_by_driven_wheels.png": "89c0d4f7e9daa7df5234cbb2e04cd9642143043f204ad80ea5ce584cea1711ae",
+    "correlation_pearson.png": "3e54d4d374cff621ab92dd8bebc8d23bc91343a4dd479380f34bb99267ff6024",
+    "correlation_spearman.png": "21aacb9cbb1ec82c21dc1824b1f79f2f31c769d1dc0955a2ebcd7376f32afbc8",
+    "correlation_kendall.png": "0513b8bc882d064871a3c441459820fb03a1b12f76287e87d7e141d667aea4b0"
+  }
+}

@@ -1,0 +1,6 @@
+variable,engine_hp,msrp,popularity,city_mpg,highway_mpg
+engine_hp,1.00,0.83,0.02,-0.63,-0.55
+msrp,0.83,1.00,-0.01,-0.36,-0.29
+popularity,0.02,-0.01,1.00,0.03,0.02
+city_mpg,-0.63,-0.36,0.03,1.00,0.95
+highway_mpg,-0.55,-0.29,0.02,0.95,1.00

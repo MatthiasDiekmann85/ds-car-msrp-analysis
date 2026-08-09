@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments and editors
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Source data is downloaded separately
+data/*
+!data/README.md
+data.csv
+cars_cleaned_*.csv
+*.xls
+*.xlsx
+
+# Generated runs and serialized objects
+artifacts/
+*.joblib
+*.pkl
+
+# Private course and presentation files
+Bewertung*.txt
+Canva_Link*.txt
+Colab_Link*.txt
+*_Aufgabenstellung.ipynb
+*.pdf
+!presentation/analyse_des_fahrzeugdatensatzes.pdf
+*.zip
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system
+.DS_Store
+Thumbs.db
