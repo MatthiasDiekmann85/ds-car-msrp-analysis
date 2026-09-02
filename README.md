@@ -1,5 +1,7 @@
 # Explorative Analyse eines Fahrzeugdatensatzes
 
+![Tests](https://github.com/MatthiasDiekmann85/car-msrp-analysis/actions/workflows/tests.yml/badge.svg)
+
 Dieses Portfolio-Projekt bereinigt, transformiert und analysiert einen Datensatz mit technischen Fahrzeugmerkmalen, Verbrauchsangaben, Popularität und unverbindlichen Preisempfehlungen (MSRP). Im Mittelpunkt stehen eine nachvollziehbare Datenaufbereitung, Feature Engineering und die Frage, wie Leistung, Fahrzeuggröße, Antrieb und Verbrauch mit dem Preis zusammenhängen.
 
 ## Aufgabenstellung, Lösung und Ergebnispräsentation
@@ -74,6 +76,10 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die D
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── LICENSE
 ├── README.md
 ├── requirements.txt
 ├── notebooks/

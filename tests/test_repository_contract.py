@@ -37,8 +37,10 @@ EXPECTED_PRESENTATION_TEXT_SHA256 = [
     "ad7d9175be7319bed6b95f432553874699c6e558b7a440657e776c84fd9e7029",
 ]
 EXPECTED_PUBLIC_PATHS = {
+    ".github/workflows/tests.yml",
     ".gitattributes",
     ".gitignore",
+    "LICENSE",
     "README.md",
     "requirements.txt",
     "data/README.md",
@@ -92,10 +94,11 @@ def notebook_outputs_sha256(notebook):
 
 class PortfolioRepositoryContractTests(unittest.TestCase):
     def test_required_public_structure_exists_and_private_artifacts_are_absent(self):
+        ignored_parts = {".git", "__pycache__", ".pytest_cache"}
         published_paths = {
             path.relative_to(REPOSITORY_ROOT).as_posix()
             for path in REPOSITORY_ROOT.rglob("*")
-            if path.is_file() and ".git" not in path.parts
+            if path.is_file() and ignored_parts.isdisjoint(path.parts)
         }
         self.assertEqual(published_paths, EXPECTED_PUBLIC_PATHS)
 
