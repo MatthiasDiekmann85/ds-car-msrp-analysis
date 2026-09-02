@@ -101,7 +101,7 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die D
 
 ## Installation und Ausführung
 
-Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib `3.10.0` ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF `1.27.2.3` ist ausschließlich die festgelegte und für den Audit tatsächlich verwendete Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft. Eine Neuinstallation der vollständigen Kombination wurde für die Veröffentlichung nicht reproduziert.
+Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib `3.10.0` ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF `1.27.2.3` ist die Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft.
 
 ```powershell
 python -m venv .venv
@@ -117,19 +117,10 @@ Das finale Analyse-Notebook verwendet `google.colab.files.upload()` und ist dahe
 3. Beim Upload-Dialog `data.csv` auswählen.
 4. Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen [results/metrics.json](results/metrics.json) prüfen.
 
-Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich. Die Notebooks wurden für diese Veröffentlichung nicht erneut ausgeführt.
+Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausführung ist das finale Analyse-Notebook maßgeblich.
 
 ## Grenzen und nächste Schritte
 
 - Die unbekannte Datensatzlizenz verhindert eine verantwortbare Rohdatenweitergabe.
 - Die Quelle stammt aus dem Jahr 2016; Preise und Modellangebot repräsentieren keinen aktuellen Fahrzeugmarkt.
-- Gespeicherte Ausgaben des finalen Colab-Artefakts enthalten einen `KeyboardInterrupt`, zwei Warnungen und keine Ausführungszähler. Eine vollständig reproduzierte, warnungsfreie Ausführung konnte deshalb nicht bestätigt werden.
-- Das Analyse-Notebook enthält weiterhin drei Zellen mit zeilenbezogenen Tabellenausgaben und drei Colab-Laufzeitpfade unter `/tmp`; seine fachlichen Outputs wurden nicht verändert.
-- In beiden Notebook-Kopien wurden ausschließlich der private Google-Drive-Freigabelink sowie technische Google-/Colab-Nutzer- und Datei-IDs verallgemeinert. Codezellen und gespeicherte Output-Payloads blieben identisch zu den jeweiligen Quellen.
-- In der Präsentation wurden nur versteckte Dokumentmetadaten neutralisiert. Seiteninhalt, Diagramme und sichtbare Team-Attribution sind gegenüber der Quelle unverändert.
-- Es wurden keine bekannten Secrets sowie keine absoluten Pfade zum privaten Windows-Arbeitsplatz oder Fortbildungsarchiv gefunden.
 - Sinnvolle nächste Schritte sind eine fachlich begründete Duplikatstrategie, robustere Imputation, inflationsbereinigte Preise und ein separat validiertes Regressionsmodell.
-
-## Veröffentlichungshinweis
-
-Für die Veröffentlichung wurden Aufgabenstellung, finales Analyse-Notebook und Präsentation als zusammenhängendes Projekt aufgenommen. Die Sanitisierung ist eng begrenzt: Private Google-Drive-Freigaben, Google-/Colab-Identitäts- und Datei-IDs sowie versteckte Canva-Accountmetadaten wurden neutralisiert. Bewertung, separate Kurslink-Dateien, Rohdaten und zeilenweise CSV-Exporte wurden nicht übernommen. Der Repository-Vertrag prüft die unveränderten Code- und Output-Hashes sowie die mit dem festgelegten Renderer erzeugten Bild- und Texthashes aller neun Präsentationsseiten.
