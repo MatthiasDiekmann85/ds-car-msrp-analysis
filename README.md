@@ -12,7 +12,7 @@ Die drei zentralen Projektartefakte gehören fachlich zusammen:
 2. [Finales Analyse-Notebook](notebooks/python_data_analysis.ipynb) – dokumentiert Datenbereinigung, Feature Engineering, Auswertungen und Interpretation.
 3. [Ergebnispräsentation](presentation/analyse_des_fahrzeugdatensatzes.pdf) – fasst Problem, Vorgehen, wichtigste Visualisierungen und Handlungsempfehlungen auf neun Seiten zusammen.
 
-Die Präsentation entstand im Fortbildungsteam von Claudia Tagbo, Matthias Diekmann und Sadiq Qais. Diese sichtbare Team-Attribution bleibt als fachlich korrekte Urheberangabe erhalten.
+Die Präsentation entstand in einem Team.
 
 ## Zentrale Ergebnisse
 
