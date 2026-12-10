@@ -121,6 +121,6 @@ Die Aufgabenstellung dient als Problem- und Anforderungskontext. Für die Ausfü
 
 ## Grenzen und nächste Schritte
 
-- Die unbekannte Datensatzlizenz verhindert eine verantwortbare Rohdatenweitergabe.
+- Die Rohdaten sind nicht im Repository enthalten, weil die Lizenz des Kaggle-Datensatzes nicht geklärt ist; der Bezug ist unter *Installation und Ausführung* beschrieben.
 - Die Quelle stammt aus dem Jahr 2016; Preise und Modellangebot repräsentieren keinen aktuellen Fahrzeugmarkt.
 - Sinnvolle nächste Schritte sind eine fachlich begründete Duplikatstrategie, robustere Imputation, inflationsbereinigte Preise und ein separat validiertes Regressionsmodell.
