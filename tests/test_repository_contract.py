@@ -2,8 +2,10 @@ import ast
 import csv
 import hashlib
 import json
+import os
 import re
 import struct
+import tomllib
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
@@ -42,7 +44,9 @@ EXPECTED_PUBLIC_PATHS = {
     ".gitignore",
     "LICENSE",
     "README.md",
-    "requirements.txt",
+    ".python-version",
+    "pyproject.toml",
+    "uv.lock",
     "data/README.md",
     "notebooks/python_data_analysis.ipynb",
     "notebooks/python_data_analysis_assignment.ipynb",
@@ -67,6 +71,14 @@ EXPECTED_PUBLIC_PATHS = {
 def notebook_source(cell):
     source = cell.get("source", "")
     return "".join(source) if isinstance(source, list) else str(source)
+
+
+def repository_files():
+    for root, directories, filenames in os.walk(REPOSITORY_ROOT):
+        directories[:] = [d for d in directories if d not in {".git", "__pycache__", ".pytest_cache"}]
+        if Path(root) == REPOSITORY_ROOT:
+            directories[:] = [d for d in directories if d != ".venv" and not d.startswith(".venv.")]
+        yield from (Path(root) / name for name in filenames)
 
 
 def sha256(path):
@@ -94,11 +106,10 @@ def notebook_outputs_sha256(notebook):
 
 class PortfolioRepositoryContractTests(unittest.TestCase):
     def test_required_public_structure_exists_and_private_artifacts_are_absent(self):
-        ignored_parts = {".git", "__pycache__", ".pytest_cache"}
+        files = list(repository_files())
         published_paths = {
             path.relative_to(REPOSITORY_ROOT).as_posix()
-            for path in REPOSITORY_ROOT.rglob("*")
-            if path.is_file() and ignored_parts.isdisjoint(path.parts)
+            for path in files
         }
         self.assertEqual(published_paths, EXPECTED_PUBLIC_PATHS)
 
@@ -112,11 +123,11 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
             "cars_cleaned_english.csv",
             "cars_cleaned_german.csv",
         }
-        self.assertTrue(forbidden_names.isdisjoint(path.name for path in REPOSITORY_ROOT.rglob("*")))
+        self.assertTrue(forbidden_names.isdisjoint(path.name for path in files))
 
         data_files = sorted(path.name for path in (REPOSITORY_ROOT / "data").iterdir())
         self.assertEqual(data_files, ["README.md"])
-        result_csvs = list(REPOSITORY_ROOT.rglob("*.csv"))
+        result_csvs = [path for path in files if path.suffix == ".csv"]
         self.assertTrue(result_csvs)
         self.assertTrue(all(path.parent.name == "results" for path in result_csvs))
 
@@ -394,27 +405,26 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     imported.add(node.module.split(".")[0])
 
-        requirements = {}
-        for line in (REPOSITORY_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines():
-            if not line or line.startswith("#"):
-                continue
-            package, version = line.split("==", maxsplit=1)
-            requirements[package] = version
+        project = tomllib.loads((REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        requirements = dict(pin.split("==") for pin in project["project"]["dependencies"])
+        dev = dict(pin.split("==") for pin in project["dependency-groups"]["dev"])
 
         self.assertEqual(
-            imported - {"IPython", "google"},
-            set(requirements) - {"PyMuPDF"},
+            {name.lower() for name in imported} - {"google"},
+            set(requirements) - {"scipy"},
         )
         self.assertEqual(
             requirements,
             {
-                "PyMuPDF": "1.27.2.3",
+                "ipython": "8.30.0",
                 "matplotlib": "3.10.0",
                 "numpy": "2.0.2",
                 "pandas": "2.2.2",
                 "seaborn": "0.13.2",
+                "scipy": "1.15.3",
             },
         )
+        self.assertEqual(dev["PyMuPDF"], "1.27.2.3")
 
     def test_public_text_has_no_secrets_local_paths_or_extra_private_links(self):
         secret_patterns = {
@@ -429,9 +439,7 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
         local_user_path = "C:" + "\\Users\\"
         archive_marker = "FINAL_" + "FORTBILDUNG"
         findings = []
-        for path in REPOSITORY_ROOT.rglob("*"):
-            if not path.is_file() or ".git" in path.parts:
-                continue
+        for path in repository_files():
             try:
                 text = path.read_text(encoding="utf-8")
             except UnicodeDecodeError:

@@ -81,7 +81,9 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die D
 │       └── tests.yml
 ├── LICENSE
 ├── README.md
-├── requirements.txt
+├── .python-version
+├── pyproject.toml
+├── uv.lock
 ├── notebooks/
 │   ├── python_data_analysis_assignment.ipynb
 │   └── python_data_analysis.ipynb
@@ -101,19 +103,33 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die D
 
 ## Installation und Ausführung
 
-Die festen Versions-Pins dienen als Reproduzierbarkeitsvorgabe. Die Stände für pandas, NumPy und Seaborn wurden aus einer gespeicherten Versionsausgabe im zugehörigen Projektbestand übernommen; Matplotlib `3.10.0` ist in den Metadaten der gespeicherten Abbildungen dokumentiert. PyMuPDF `1.27.2.3` ist die Testabhängigkeit, mit der der Repository-Vertrag alle neun PDF-Seiten rendert und ihren extrahierten Text prüft.
+Die Projektumgebung verwendet Python **3.11.16**. Beide Kursnotebooks nennen im Kernel nur „Python 3“. Die genaue Version ist daher eine Näherung für den Kurszeitraum.
+
+| Komponente | Version | Beleg oder Näherung |
+| --- | --- | --- |
+| Python | 3.11.16 | Näherung für Term 05 |
+| pandas | 2.2.2 | Belegt durch die Versionsausgabe in der Aufgabenstellung |
+| NumPy | 2.0.2 | Belegt durch dieselbe Versionsausgabe |
+| Seaborn | 0.13.2 | Belegt durch dieselbe Versionsausgabe |
+| Matplotlib | 3.10.0 | Belegt durch die PNG-Metadaten der gespeicherten Abbildungen |
+| IPython | 8.30.0 | Näherung aus der lokalen Vergleichsumgebung für den Notebook-Import `display` |
+| SciPy | 1.15.3 | Näherung aus der lokalen Vergleichsumgebung für die Rangkorrelationen |
+| PyMuPDF | 1.27.2.3 | Belegt durch den bestehenden PDF-Vertragstest |
+| ipykernel | 6.29.5 | Belegter lokaler Werkzeugstand für den Projektkernel |
+| nbclient | 0.10.2 | Belegter lokaler Werkzeugstand für die Prüfung von Notebook-Kopien |
+
+Mit uv die gesperrten Abhängigkeiten installieren, den Kernel registrieren und die Lesetests starten:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -B -m unittest discover -s tests -v
+uv sync --locked
+uv run --locked python -m ipykernel install --user --name ds-pythonda-projekt --display-name "DS_PythonDA_Projekt (Python 3.11.16)"
+uv run --locked python -B -m unittest discover -s tests -v
 ```
 
-Das finale Analyse-Notebook verwendet `google.colab.files.upload()` und ist daher für eine erneute Ausführung in Google Colab vorgesehen:
+Beide Notebooks verwenden `google.colab.files.upload()`. Für einen vollständigen Lauf in Google Colab eine Kopie des Analyse-Notebooks verwenden:
 
 1. `data.csv` über die offizielle Kaggle-Seite beziehen.
-2. [notebooks/python_data_analysis.ipynb](notebooks/python_data_analysis.ipynb) in Colab öffnen.
+2. Eine Kopie des [Analyse-Notebooks](notebooks/python_data_analysis.ipynb) in Colab öffnen.
 3. Beim Upload-Dialog `data.csv` auswählen.
 4. Die Zellen von oben nach unten ausführen und die entstehenden Kennzahlen gegen [results/metrics.json](results/metrics.json) prüfen.
 
