@@ -160,6 +160,10 @@ class PortfolioRepositoryContractTests(unittest.TestCase):
         for path, expected in contracts.items():
             with self.subTest(path=path.name):
                 notebook = json.loads(path.read_text(encoding="utf-8"))
+                self.assertNotIn("authorship_tag", notebook["metadata"]["colab"])
+                for index, cell in enumerate(notebook["cells"]):
+                    with self.subTest(cell=index):
+                        self.assertNotIn("user_tz", cell.get("metadata", {}).get("executionInfo", {}))
                 code_cells = [cell for cell in notebook["cells"] if cell.get("cell_type") == "code"]
                 users = [
                     cell.get("metadata", {}).get("executionInfo", {}).get("user")
