@@ -42,7 +42,6 @@ EXPECTED_PUBLIC_PATHS = {
     ".github/workflows/tests.yml",
     ".gitattributes",
     ".gitignore",
-    "LICENSE",
     "README.md",
     ".python-version",
     "pyproject.toml",

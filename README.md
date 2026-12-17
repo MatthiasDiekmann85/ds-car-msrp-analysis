@@ -75,7 +75,6 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/).
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── LICENSE
 ├── README.md
 ├── .python-version
 ├── pyproject.toml
