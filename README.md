@@ -56,10 +56,6 @@ Download, SHA-256, Schema und Ablagehinweise stehen in [data/README.md](data/REA
 7. Histogramm, Balken-, Streu- und Boxplot erstellen.
 8. Pearson-, Spearman- und Kendall-Korrelationen vergleichen.
 
-## Modellwahl
-
-Das Projekt trainiert bewusst **kein Vorhersagemodell**. Ziel ist eine explorative Datenanalyse, nicht Preisprognose oder Kausalinferenz. Gruppenanalysen und drei Korrelationsmaße sind für diese Fragestellung transparenter als ein zusätzliches Modell ohne saubere Holdout-Strategie und fachlich definierte Zielmetrik.
-
 ## Interpretation und Trade-offs
 
 - Motorleistung und MSRP zeigen einen starken positiven Zusammenhang. Die Differenz zwischen Pearson (`0,65`) und Spearman (`0,83`) stützt die im Notebook beschriebene nichtlineare Preissteigerung.
@@ -68,7 +64,7 @@ Das Projekt trainiert bewusst **kein Vorhersagemodell**. Ziel ist eine explorati
 - Die Median-Imputation für fehlende Leistungswerte hält alle Zeilen im Datensatz, kann aber Streuung und Korrelationen glätten.
 - Die Analyse belässt Duplikate im Datensatz. Dadurch können häufig wiederholte Fahrzeugvarianten gruppierte Ergebnisse stärker gewichten.
 
-Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die Diagramme wurden unverändert aus den gespeicherten Notebook-Ausgaben extrahiert.
+Die vollständigen aggregierten Tabellen stehen unter [results](results/).
 
 ![Durchschnittlicher MSRP nach Fahrzeuggröße](results/average_msrp_by_vehicle_size.png)
 
@@ -102,21 +98,6 @@ Die vollständigen aggregierten Tabellen stehen unter [results](results/). Die D
 ```
 
 ## Installation und Ausführung
-
-Die Projektumgebung verwendet Python **3.11.16**. Beide Kursnotebooks nennen im Kernel nur „Python 3“. Die genaue Version ist daher eine Näherung für den Kurszeitraum.
-
-| Komponente | Version | Beleg oder Näherung |
-| --- | --- | --- |
-| Python | 3.11.16 | Näherung für Term 05 |
-| pandas | 2.2.2 | Belegt durch die Versionsausgabe in der Aufgabenstellung |
-| NumPy | 2.0.2 | Belegt durch dieselbe Versionsausgabe |
-| Seaborn | 0.13.2 | Belegt durch dieselbe Versionsausgabe |
-| Matplotlib | 3.10.0 | Belegt durch die PNG-Metadaten der gespeicherten Abbildungen |
-| IPython | 8.30.0 | Näherung aus der lokalen Vergleichsumgebung für den Notebook-Import `display` |
-| SciPy | 1.15.3 | Näherung aus der lokalen Vergleichsumgebung für die Rangkorrelationen |
-| PyMuPDF | 1.27.2.3 | Belegt durch den bestehenden PDF-Vertragstest |
-| ipykernel | 6.29.5 | Belegter lokaler Werkzeugstand für den Projektkernel |
-| nbclient | 0.10.2 | Belegter lokaler Werkzeugstand für die Prüfung von Notebook-Kopien |
 
 Mit uv die gesperrten Abhängigkeiten installieren, den Kernel registrieren und die Lesetests starten:
 
